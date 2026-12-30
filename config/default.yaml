@@ -1,0 +1,29 @@
+seed: 42
+
+dataset:
+  name: "UCI Online Retail"
+  url: "https://archive.ics.uci.edu/dataset/352/online+retail"
+  download_url: "https://archive.ics.uci.edu/static/public/352/online+retail.zip"
+  doi: "10.24432/C5BW33"
+  license: "CC BY 4.0"
+  currency: "GBP"
+
+snapshots:
+  # Non-overlapping future 90-day target horizons up to 2011-12-09
+  horizon_days: 90
+  train_cutoff: "2011-03-11T00:00:00"
+  val_cutoff: "2011-06-10T00:00:00"
+  test_cutoff: "2011-09-09T00:00:00"
+
+modeling:
+  top_k_fraction: 0.20
+  lgbm_clf:
+    n_estimators: 200
+    learning_rate: 0.05
+    num_leaves: 31
+    subsample: 0.85
+  lgbm_reg:
+    n_estimators: 200
+    learning_rate: 0.05
+    num_leaves: 31
+    subsample: 0.85

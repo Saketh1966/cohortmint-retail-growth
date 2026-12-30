@@ -1,0 +1,32 @@
+CohortMint — Verification & Test Execution Log
+Date: 2026-12-30
+Python: 3.12.1 (.venv)
+
+1. Static Lint Check
+Command: .\.venv\Scripts\ruff.exe check source tests scripts app
+Exit Code: 0
+Result: All checks passed! (0 errors)
+
+2. Unit, Cancellation/Missing-ID Reconciliation, Leakage & Streamlit AppTest Suite
+Command: .\.venv\Scripts\pytest.exe -v
+Exit Code: 0
+Timing: 8.65s
+Passed: 3 / 3 (Failed: 0, Skipped: 0)
+Tests:
+- tests/test_cohortmint.py::test_mart_rejects_missing_columns PASSED
+- tests/test_cohortmint.py::test_cancellations_missing_ids_reconciliation_and_no_future_leakage PASSED
+- tests/test_cohortmint.py::test_end_to_end_training_excel_notes_and_streamlit PASSED
+
+3. Live Streamlit + Playwright UI Verification
+Command: .\.venv\Scripts\python.exe scripts\smoke_e2e.py
+Exit Code: 0
+Timing: 12s
+Result:
+- Headless Chrome UI verified on full 541,909-row DuckDB mart: 0 page errors, metrics=4, plotly_charts=3
+- Screenshot saved: reports/ui_dashboard.png
+
+4. Data Mart Ingestion, Time-Safe Training & Excel Export
+Commands:
+- .\.venv\Scripts\python.exe scripts\ingest.py -> Exit Code 0 (541,909 rows, net=9,747,747.93 GBP, diff=0.0)
+- .\.venv\Scripts\python.exe scripts\train.py -> Exit Code 0 (Train N=1,847 / Val N=2,800 / Test N=3,362; logistic PR-AUC=0.7999, persistence MAE=583.78 GBP)
+- .\.venv\Scripts\python.exe scripts\benchmark.py -> Exit Code 0 (CohortMint_Growth_Pack.xlsx exported)

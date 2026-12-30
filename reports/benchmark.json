@@ -1,0 +1,133 @@
+{
+  "project": "CohortMint",
+  "snapshot_counts": {
+    "train": {
+      "cutoff": "2011-03-11T00:00:00",
+      "n": 1847,
+      "repeat_rate": 0.556
+    },
+    "validation": {
+      "cutoff": "2011-06-10T00:00:00",
+      "n": 2800,
+      "repeat_rate": 0.4771
+    },
+    "untouched_test": {
+      "cutoff": "2011-09-09T00:00:00",
+      "n": 3362,
+      "repeat_rate": 0.5669
+    }
+  },
+  "repeat_purchase_90d": {
+    "recency_rule": {
+      "test_n": 3362,
+      "repeat_rate": 0.5669,
+      "pr_auc": 0.7129,
+      "roc_auc": 0.6842,
+      "precision_at_top20pct": 0.7649,
+      "brier": 0.2731
+    },
+    "historical_rate": {
+      "test_n": 3362,
+      "repeat_rate": 0.5669,
+      "pr_auc": 0.5669,
+      "roc_auc": 0.5,
+      "precision_at_top20pct": 0.5432,
+      "brier": 0.2456
+    },
+    "logistic": {
+      "test_n": 3362,
+      "repeat_rate": 0.5669,
+      "pr_auc": 0.7999,
+      "roc_auc": 0.7361,
+      "precision_at_top20pct": 0.872,
+      "brier": 0.2196
+    },
+    "lightgbm_clf": {
+      "test_n": 3362,
+      "repeat_rate": 0.5669,
+      "pr_auc": 0.7512,
+      "roc_auc": 0.6878,
+      "precision_at_top20pct": 0.8348,
+      "brier": 0.2334
+    }
+  },
+  "net_spend_90d_gbp": {
+    "persistence_prior90d": {
+      "test_n": 3362,
+      "mean_actual_spend_gbp": 758.19,
+      "mae_gbp": 583.78,
+      "wape_pct": 76.86
+    },
+    "historical_mean": {
+      "test_n": 3362,
+      "mean_actual_spend_gbp": 758.19,
+      "mae_gbp": 860.42,
+      "wape_pct": 113.28
+    },
+    "ridge": {
+      "test_n": 3362,
+      "mean_actual_spend_gbp": 758.19,
+      "mae_gbp": 681.35,
+      "wape_pct": 89.7
+    },
+    "lightgbm_reg": {
+      "test_n": 3362,
+      "mean_actual_spend_gbp": 758.19,
+      "mae_gbp": 587.99,
+      "wape_pct": 77.41
+    }
+  },
+  "out_of_time_by_segment": [
+    {
+      "segment": "At Risk High-Freq",
+      "n_customers": 566,
+      "actual_repeat_rate": 0.5495,
+      "pr_auc": 0.6132,
+      "actual_mean_spend_gbp": 409.0,
+      "pred_mean_spend_gbp": 320.59,
+      "mae_gbp": 378.21,
+      "wape_pct": 92.13
+    },
+    {
+      "segment": "Champions",
+      "n_customers": 989,
+      "actual_repeat_rate": 0.8301,
+      "pr_auc": 0.8741,
+      "actual_mean_spend_gbp": 1829.76,
+      "pred_mean_spend_gbp": 1567.84,
+      "mae_gbp": 1252.06,
+      "wape_pct": 68.37
+    },
+    {
+      "segment": "Hibernating",
+      "n_customers": 681,
+      "actual_repeat_rate": 0.3363,
+      "pr_auc": 0.3538,
+      "actual_mean_spend_gbp": 196.21,
+      "pred_mean_spend_gbp": 49.7,
+      "mae_gbp": 211.67,
+      "wape_pct": 107.17
+    },
+    {
+      "segment": "Loyal / Active",
+      "n_customers": 360,
+      "actual_repeat_rate": 0.6,
+      "pr_auc": 0.5854,
+      "actual_mean_spend_gbp": 486.66,
+      "pred_mean_spend_gbp": 314.27,
+      "mae_gbp": 474.19,
+      "wape_pct": 96.83
+    },
+    {
+      "segment": "Promising / Core",
+      "n_customers": 766,
+      "actual_repeat_rate": 0.4295,
+      "pr_auc": 0.4448,
+      "actual_mean_spend_gbp": 259.92,
+      "pred_mean_spend_gbp": 120.5,
+      "mae_gbp": 273.67,
+      "wape_pct": 105.11
+    }
+  ],
+  "observational_disclaimer": "Out-of-time observational predictions only; no causal retention or inventory replenishment claim."
+}
