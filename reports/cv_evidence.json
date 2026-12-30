@@ -1,0 +1,51 @@
+{
+  "project_id": "04",
+  "project_title": "CohortMint — Retail Growth & Merchandising",
+  "status": "COMPLETE",
+  "repo_url": "https://github.com/Saketh1966/cohortmint-retail-growth",
+  "visibility": "private",
+  "implementation_commit_hash": "b06523daaa0d346208553dd6389f1b3d342add8d",
+  "date": "2026-12-30",
+  "one_line_overview": "End-to-end DuckDB star schema, cancellation/missing-ID reconciliation, cohort retention, RFM segmentation, SKU ABC & basket affinities, time-safe 90-day repeat/spend forecasting, and Streamlit workbench on 541,909 UCI Online Retail rows.",
+  "candidate_bullets": [
+    "Built CohortMint DuckDB star schema on 541,909 Online Retail rows (£9.75M net, £0 diff), RFM, cohorts & SKU ABC.",
+    "Evaluated time-safe 90d repeat & spend models (N=3,362): logistic hit 0.800 PR-AUC & 87.2% Top-20% precision.",
+    "Shipped Streamlit+Plotly workbench, SQL drilldown, SQLite notes, and Excel/Power BI pack; 3/3 pytest & UI pass."
+  ],
+  "dataset": {
+    "name": "UCI Online Retail",
+    "url": "https://archive.ics.uci.edu/dataset/352/online+retail",
+    "doi": "10.24432/C5BW33",
+    "license": "CC BY 4.0",
+    "xlsx_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+    "raw_rows": 541909,
+    "missing_customer_id_rows": 135080,
+    "cancellation_rows": 9288,
+    "net_revenue_gbp": 9747747.93,
+    "reconciliation_diff_gbp": 0.0
+  },
+  "observed_test_metrics_n3362": {
+    "repeat_purchase_90d": {
+      "recency_rule": {"pr_auc": 0.7129, "roc_auc": 0.6842, "p_top20": 0.7649},
+      "historical_rate": {"pr_auc": 0.5669, "roc_auc": 0.5000, "p_top20": 0.5432},
+      "logistic": {"pr_auc": 0.7999, "roc_auc": 0.7361, "p_top20": 0.8720, "brier": 0.2196},
+      "lightgbm_clf": {"pr_auc": 0.7512, "roc_auc": 0.6878, "p_top20": 0.8348, "brier": 0.2334}
+    },
+    "net_spend_90d_gbp": {
+      "persistence_prior90d": {"mae_gbp": 583.78, "wape_pct": 76.86},
+      "lightgbm_reg": {"mae_gbp": 587.99, "wape_pct": 77.41},
+      "ridge": {"mae_gbp": 681.35, "wape_pct": 89.70},
+      "historical_mean": {"mae_gbp": 860.42, "wape_pct": 113.28}
+    }
+  },
+  "tests": {
+    "ruff": "exit 0",
+    "pytest": "exit 0 (3 passed / 3 total, 8.65s)",
+    "smoke_e2e": "exit 0 (12s, Streamlit UI metrics=4, plotly_charts=3)"
+  },
+  "limitations": [
+    "24.93% missing CustomerID rows excluded from cohort/repeat forecasting.",
+    "No stock-on-hand or cost data; no replenishment or causal retention claims."
+  ],
+  "ai_assistance_note": "AI-assisted development via Antigravity under user specification; all DuckDB marts, time-safe forecasts, and Streamlit checks verified locally."
+}
